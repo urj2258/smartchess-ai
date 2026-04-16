@@ -25,12 +25,13 @@ export class ChessBoard {
     }
 
     getPieceSymbol(piece) {
-        const symbols = {
-            "Pawn": "P", "Knight": "N", "Bishop": "B",
-            "Rook": "R", "Queen": "Q", "King": "K"
-        };
-        const s = symbols[piece.constructor.name];
-        return piece.color === "black" ? s.toLowerCase() : s;
+        if (piece instanceof Pawn) return piece.color === "black" ? "p" : "P";
+        if (piece instanceof Knight) return piece.color === "black" ? "n" : "N";
+        if (piece instanceof Bishop) return piece.color === "black" ? "b" : "B";
+        if (piece instanceof Rook) return piece.color === "black" ? "r" : "R";
+        if (piece instanceof Queen) return piece.color === "black" ? "q" : "Q";
+        if (piece instanceof King) return piece.color === "black" ? "k" : "K";
+        return "";
     }
 
     chessToIndex(square) {
@@ -73,7 +74,7 @@ export class ChessBoard {
             this.grid[ty][tx] = piece;
             this.grid[fy][fx] = null;
             this.lastMove = [fromPos, toPos];
-            if (verbose) console.log(`Moved ${piece.constructor.name} from ${fromPos} to ${toPos}`);
+            if (verbose) console.log(`Moved piece from ${fromPos} to ${toPos}`);
             return true;
         } else {
             if (verbose) console.log("Illegal move");
@@ -86,7 +87,7 @@ export class ChessBoard {
         for (let y = 0; y < 8; y++) {
             for (let x = 0; x < 8; x++) {
                 const piece = this.grid[y][x];
-                if (piece && piece.color === color && piece.constructor.name === "King") {
+                if (piece && piece.color === color && piece instanceof King) {
                     kingPos = [x, y];
                     break;
                 }
